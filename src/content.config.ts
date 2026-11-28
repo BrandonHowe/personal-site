@@ -59,7 +59,6 @@ const work = defineCollection({
     // Bare years (2025) parse as YAML numbers, so coerce rather than
     // making everyone remember to quote them.
     dates: z.coerce.string().optional(),
-    tags: z.array(z.string()).optional(),
     links: z.array(link).optional(),
     /** Lower numbers sort first. */
     order: z.number().default(0),
@@ -74,7 +73,6 @@ const projects = defineCollection({
     // making everyone remember to quote them.
     dates: z.coerce.string().optional(),
     href: z.string().optional(),
-    tags: z.array(z.string()).optional(),
     links: z.array(link).optional(),
     order: z.number().default(0),
   }),

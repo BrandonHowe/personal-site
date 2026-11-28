@@ -2,9 +2,7 @@
 title: Software Intern
 company: Agatha Labs
 logo: agatha.png
-href: https://agathalabs.ro/
 dates: May 2021 — September 2021
-tags: [Flutter]
 order: 3
 ---
 

@@ -52,27 +52,20 @@ const rendered = await Promise.all(
 
           <div class="annotated-list__body">
             <div class="annotated-list__row">
-              {/* On /work the link belongs to the company; on /projects there
-                  is no company, so the title carries it. */}
               <h2 class="annotated-list__title">
-                {data.href && !data.company ? (
+                {data.href ? (
                   <a href={data.href} target="_blank" rel="noopener noreferrer">
-                    {data.title}
+                    {label}
+                    {data.company && (
+                      <span class="annotated-list__external" aria-hidden="true">↗</span>
+                    )}
                   </a>
                 ) : (
-                  data.title
+                  label
                 )}
               </h2>
               {data.company && (
-                <span class="annotated-list__subtitle">
-                  {data.href ? (
-                    <a href={data.href} target="_blank" rel="noopener noreferrer">
-                      {data.company}
-                    </a>
-                  ) : (
-                    data.company
-                  )}
-                </span>
+                <span class="annotated-list__subtitle">{data.title}</span>
               )}
               {data.dates && (
                 <span class="annotated-list__meta">{data.dates}</span>
@@ -82,14 +75,6 @@ const rendered = await Promise.all(
             <div class="annotated-list__note">
               <Content />
             </div>
-
-            {data.tags && data.tags.length > 0 && (
-              <div class="tag-row">
-                {data.tags.map((tag: string) => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </div>
-            )}
 
             {data.links && data.links.length > 0 && (
               <div class="annotated-list__links">

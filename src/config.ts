@@ -15,7 +15,6 @@ export const nav = [
   { label: "work", href: "/work" },
   { label: "projects", href: "/projects" },
   { label: "blog", href: "/blog" },
-  { label: "clubs", href: "/clubs" },
   { label: "contact", href: "/contact" },
 ];
 
@@ -31,18 +30,15 @@ export const pageMeta = {
   work: {
     title: "Work",
     // Shown in search results and link previews, not on the page itself.
-    meta: "Where Brandon Howe has worked — Mechanical Solutions, Touch by Touch, and Agatha Labs.",
+    meta: "Brandon Howe’s work in AI safety research, campus organizing, and software development.",
   },
   projects: {
     title: "Projects",
-    meta: "Projects by Brandon Howe — AI safety replications, a COOL compiler, CUDA/MPI neural networks, and fencing analysis tools.",
+    meta: "Projects by Brandon Howe — AI safety replications, SIG Math presentations, a COOL compiler, CUDA/MPI neural networks, and fencing analysis tools.",
   },
   blog: {
     title: "Blog",
     meta: "Writing by Brandon Howe on AI safety, philosophy, and software.",
-  },
-  clubs: {
-    title: "Clubs",
   },
   sigMath: {
     title: "SIG Math",
