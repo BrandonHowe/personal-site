@@ -7,7 +7,7 @@ export const site = {
   name: "Brandon Howe",
   email: "brandon.howe006@gmail.com",
   description:
-    "CS + math student at NJIT, software developer at Mechanical Solutions. Looking to move into AI safety research.",
+    "CS + math student at NJIT, software intern at Mechanical Solutions. Looking to move into AI safety research.",
 };
 
 export const nav = [

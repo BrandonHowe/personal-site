@@ -1,5 +1,5 @@
 ---
-title: Software Developer
+title: Software Intern
 company: Mechanical Solutions, Inc.
 logo: mechanical-solutions.png
 href: https://www.mechsol.com/
