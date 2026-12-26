@@ -1,33 +1,29 @@
 #let navy = rgb("#303b4d")
-#let teal = rgb("#3d969f")
+#let teal = rgb("#29757e")
 #let ink = rgb("#17191c")
+#let mentor-color = rgb("#434954")
 #let header-dim = rgb("#c3c9d3")
 
 // ---------------------------------------------------------------- page setup
 #set page(paper: "us-letter", margin: 0in, fill: white)
-#set text(font: "Libertinus Serif", size: 9.8pt, fill: ink)
+#set text(font: "Libertinus Serif", size: 10.2pt, fill: ink)
 #set par(leading: 0.65em, spacing: 0.65em, justify: false)
-#show link: it => it
 
 #let external-link-icon = text(
   size: 0.66em,
   fill: teal,
 )[↗]
 
-#let icon-link(url, body) = link(url)[
-  #body
-  #box(width: 0pt)[
-    #move(dx: 0.12em, dy: -0.08em)[
-      #external-link-icon
-    ]
-  ]
-]
+#let icon-link(url, body) = link(url, box[
+  #body#h(0.37em)#text(baseline: -0.08em)[#external-link-icon]
+])
 
 #set list(
   marker: text(fill: teal, size: 0.85em)[•],
   indent: 0.15em,
   body-indent: 0.55em,
-  spacing: 0.62em,
+  tight: false,
+  spacing: 0.88em,
 )
 
 // ---------------------------------------------------------------- components
@@ -40,26 +36,22 @@
   above: 1.3em,
   below: 0em,
 )[
-  // Keep dates flush right and give the description the remaining width.
+  // Keep dates and mentors with the title in the PDF reading order.
   #grid(
     columns: (1fr, auto),
     column-gutter: 0.22in,
-    align: (left + top, right + top),
-    [
-      // Slightly wider than the 0.62em spacing between bullets, so a title reads
-      // as separated from the list it introduces. Each 0.1em here costs ~8pt
-      // across all eight entries, so this is close to the page's limit.
-      #block(below: 0.72em)[#text(size: 11.2pt, weight: "bold")[#title]]
-      #body
-    ],
+    align: (left + bottom, right + bottom),
     {
-      text(size: 9.4pt, fill: teal)[#date]
+      text(size: 11.2pt, weight: "bold")[#title]
       if mentor != none {
-        linebreak()
-        text(size: 8.8pt, fill: rgb("#5f6570"))[Mentor: #mentor]
+        h(0.45em)
+        text(size: 9.8pt, fill: mentor-color)[·#h(0.45em)Mentor: #mentor]
       }
     },
+    text(size: 9.6pt, fill: teal)[#date],
   )
+  #v(0.85em, weak: true)
+  #body
 ]
 
 // -------------------------------------------------------------------- header
@@ -75,7 +67,7 @@
 // Header links: underlined, with the same link icon the body uses, sized to
 // the contact text. Boxed so the label and its icon never split across
 // lines; column widths below are measured to fit the longest (the email).
-#let header-link(url, body) = box(link(url)[
+#let header-link(url, body) = link(url, box[
   #underline(offset: 1.6pt, stroke: 0.4pt + white)[#body]#h(0.28em)#box(
     baseline: -0.02em,
     text(size: 0.62em, fill: header-dim)[↗],
@@ -99,7 +91,7 @@
     align: (left + horizon, left + horizon, left + horizon),
     [
       #block(below: 1.05em)[#text(size: 27pt)[Brandon Howe]]
-      #text(size: 12pt, fill: header-dim)[AI Safety | CS + Math Student]
+      #text(size: 12pt, fill: header-dim)[AI Safety Research + Organizing]
     ],
     contact-col(
       ("phone", [973-462-9049]),
@@ -119,18 +111,19 @@
   #section("Research")
 
   #entry(icon-link("https://sparai.org/projects/f26/recRBrhGLoSZtc7I2/", [Research Fellow - SPAR]), "September 2026 - Present", [
-    - Scoped and led an independent project to test whether inoculation prompting could reduce emergent misalignment without knowing the harmful behavior in advance.
-    - Designed fine-tuning experiments on Qwen models to test several approaches, including generic inoculation prompts and self-inoculation inspired by gradient hacking.
-  ], mentor: "Samuel Ratnam")
+    - Proposed, designed, and ran a solo study of emergent misalignment across four language models. On-policy self-distillation delayed its onset compared with off-policy supervised fine-tuning.
+    - Found evidence that on-policy and off-policy training converge onto the same late-layer misalignment direction in activation space despite taking nearly orthogonal paths in LoRA weight space.
+    - Developing model organisms to study update-aware reasoning and gradient hacking as part of the SPAR extension.
+  ], mentor: "Samuel Ratnam, Mindscapes")
 
-  #entry(icon-link("https://www.sentientfutures.ai/incubator/mentors/26b/recJju4Fts8DUm5H3/", [Research Fellow - SentientFutures]), "August - November 2026", [
-    - Second author on a manuscript about nonhuman welfare consideration in AI agents. Built the mid-training pipeline and ran experiments with Qwen3-8B-Base.
-    - Found that training on arguments for animal welfare reliably shifted what models said they’d do, while examples of agents protecting animals reliably shifted how they acted agentically in a driving simulation.
+  #entry(icon-link("https://www.sentientfutures.ai/incubator/mentors/26b/recJju4Fts8DUm5H3/", [Research Fellow - SentientFutures]), "August - December 2026", [
+    - Designed and built the PyTorch mid-training pipeline for a study on how AI agents weigh animal welfare. Second author on the forthcoming LessWrong post.
+    - Found a say–do gap in value training: datasets containing arguments for animal welfare had a stronger effect on models’ recommendations, while demonstrations had a stronger effect on agents’ actions.
   ], mentor: "Jasmine Brazilek, CaML")
 
   #entry(icon-link("https://brandonhowe.me/blog/litmusvalues-replication", [Stated vs. Revealed Value Preferences in LLMs]), "April 2026", [
-    - Replicated and extended the LitmusValues evaluation across four frontier models, comparing stated rankings of 16 values with preferences revealed through 3,000 AIRiskDilemmas.
-    - Found that stated value rankings varied across GPT and Claude models, while their revealed rankings were nearly identical.
+    - Replicated LitmusValues on four GPT and Claude models. Their stated rankings of 16 values differed, but their choices across 3,000 dilemmas revealed nearly identical preferences.
+    - Extended the study by testing whether system prompts could steer those preferences. Prompts shifted models’ stated priorities but had little effect on their choices.
   ])
 
   #section("Organizing")
@@ -144,13 +137,11 @@
   #section("Work History")
 
   #entry("Software Intern - Mechanical Solutions, Inc.", "May 2022 - Present", [
-    - Developed and shipped C\#/WPF features for user-facing products, including live analysis and shaft inspection, and ported the flagship product to iOS.
-    - Optimized key analysis functions, making them nearly 10× faster.
+    - Designed and built the iOS app for MSI’s flagship product. Sped up FFT and related signal-processing functions by nearly 10× using SIMD and memory-pipeline optimizations.
   ])
 
   #entry(icon-link("https://tbtfencing.com", [Lead Developer - Touch by Touch]), "March 2021 - Present", [
-    - Adopted as the official scorekeeping platform of New Jersey's high school fencing league, serving 50+ schools, several NCAA university programs, and thousands of fencers.
-    - Built and maintained real-time scoring, roster management, and rankings systems across React, Flutter, and TypeScript clients.
+    - Built the official scorekeeping platform for New Jersey’s high school fencing league, serving 50+ schools, several NCAA programs, and thousands of fencers.
   ])
 
   #section("Education")
@@ -161,6 +152,6 @@
   ])
 
   #entry(icon-link("https://learn.arena.education/", [ARENA]), "March - May 2026", [
-    - Implemented transformers from scratch and completed interpretability, RL, and eval exercises.
+    - Self-studied the curriculum, implementing transformers from scratch and completing interpretability, RL, and eval exercises.
   ])
 ]
