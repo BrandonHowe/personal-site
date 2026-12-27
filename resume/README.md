@@ -1,22 +1,22 @@
 # Brandon Howe resume - Typst project
 
+Modeled on Trey Hunner's `resume.cls` layout using EB Garamond (vendored in `fonts/`).
+
 ## Build
 
 From the website repository root, run:
 
-```powershell
-typst compile resume/main.typ public/brandon-howe-resume.pdf
+```bash
+typst compile --font-path resume/fonts resume/main.typ public/brandon-howe-resume.pdf
+typst compile --font-path resume/fonts resume/policy.typ resume/brandon-howe-resume-policy.pdf
 ```
 
 For automatic rebuilding while you edit:
 
-```powershell
-typst watch resume/main.typ public/brandon-howe-resume.pdf
+```bash
+typst watch --font-path resume/fonts resume/main.typ public/brandon-howe-resume.pdf
 ```
 
-## Icons
+## Fonts
 
-`icons/` holds the six header contact marks as SVGs, vendored from
-[Font Awesome Free 6](https://fontawesome.com/license/free) (icons are CC BY 4.0).
-They are recolored white for the navy header, so they are only usable on a dark
-background. Typst resolves the relative `icons/...` paths from `main.typ`.
+`fonts/` holds EB Garamond (Regular, Italic, Bold, Bold Italic, SIL OFL 1.1) so the PDF builds identically across machines without needing system fonts installed.
