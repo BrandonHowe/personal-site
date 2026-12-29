@@ -8,7 +8,6 @@ From the website repository root, run:
 
 ```bash
 typst compile --font-path resume/fonts resume/main.typ public/brandon-howe-resume.pdf
-typst compile --font-path resume/fonts resume/policy.typ resume/brandon-howe-resume-policy.pdf
 ```
 
 For automatic rebuilding while you edit:
