@@ -8,7 +8,7 @@
   set document(title: name + " — Resume", author: name)
   set page(
     paper: "us-letter",
-    margin: (top: 0.44in, bottom: 0.40in, left: 0.58in, right: 0.58in),
+    margin: (top: 0.44in, bottom: 0.42in, left: 0.58in, right: 0.58in),
     fill: white,
   )
   set text(
@@ -17,10 +17,10 @@
     fill: black,
     ligatures: true,
   )
-  set par(leading: 0.54em, spacing: 0.38em, justify: false)
+  set par(leading: 0.50em, spacing: 0.50em, justify: false)
 
   show link: it => {
-    let styled = underline(offset: 1.8pt, stroke: 0.45pt + luma(110), evade: true)[#it]
+    let styled = underline(offset: 1.5pt, stroke: 0.45pt + luma(110), evade: true)[#it]
     if type(it.dest) == str and it.dest.starts-with("http") {
       box[#styled#h(0.18em)#text(size: 0.7em, weight: "regular", style: "normal", fill: luma(95), baseline: -0.08em)[↗]]
     } else {
@@ -33,7 +33,7 @@
     indent: 0em,
     body-indent: 0.52em,
     tight: true,
-    spacing: 0.36em,
+    spacing: 0.64em,
   )
 
   // Header: centered bold name + diamond-separated contact lines.
@@ -49,13 +49,13 @@
     }
   ]
 
-  v(0.55em)
+  v(0.5em)
   body
 }
 
-#let section(title, body) = block(above: 0.82em, below: 0em)[
-  #block(breakable: false, below: 0.45em)[
-    #block(below: 0.3em)[
+#let section(title, body) = block(above: 1.05em, below: 0em)[
+  #block(breakable: false, below: 0.52em)[
+    #block(below: 0.32em)[
       #text(size: 10.4pt, weight: "bold", tracking: 0.3pt)[#upper(title)]
     ]
     #line(length: 100%, stroke: 0.45pt + black)
@@ -69,8 +69,8 @@
   body,
   subtitle: none,
   location: none,
-) = block(breakable: false, above: 0em, below: 0.56em)[
-  #block(below: 0.34em)[
+) = block(breakable: false, above: 0em, below: 0.88em)[
+  #block(below: 0.44em)[
     #grid(
       columns: (1fr, auto),
       column-gutter: 0.2in,
@@ -80,7 +80,7 @@
     )
   ]
   #if subtitle != none or location != none {
-    block(below: 0.32em)[
+    block(below: 0.48em)[
       #grid(
         columns: (1fr, auto),
         column-gutter: 0.2in,
